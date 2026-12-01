@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blush &amp; Gold Bridal Photography</title>
+<meta name="description" content="Elegant, romantic bridal photography. View our packages and send a booking enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f7e1e3;
+    --blush-deep: #e8b4b8;
+    --rose: #b76e79;
+    --gold: #c9a44c;
+    --gold-dark: #a8842f;
+    --ink: #4a3b3d;
+    --cream: #fffaf7;
+    --white: #ffffff;
+    --error: #b3261e;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Lato", Arial, sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  .about-grid > *, .cards > *, .gallery > * { min-width: 0; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.2; }
+  h2 { font-size: 2.2rem; text-align: center; margin-bottom: .5rem; }
+  .divider { width: 70px; height: 2px; background: var(--gold); margin: 0 auto 2rem; }
+  section { padding: 4rem 1.25rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .lead { text-align: center; max-width: 620px; margin: 0 auto 2rem; }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 250, 247, .95);
+    border-bottom: 1px solid var(--blush-deep);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+  .logo { font-family: "Cormorant Garamond", serif; font-size: 1.4rem; color: var(--rose); text-decoration: none; font-weight: 600; }
+  .logo span { color: var(--gold); }
+  .menu-btn { background: none; border: 1px solid var(--gold); color: var(--gold-dark); border-radius: 6px; padding: .35rem .7rem; font-size: 1rem; cursor: pointer; }
+  .nav-links { list-style: none; display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--blush-deep); }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: .8rem 1.25rem; color: var(--ink); text-decoration: none; letter-spacing: .05em; }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* Hero */
+  #hero {
+    min-height: 88vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(rgba(74, 59, 61, .45), rgba(183, 110, 121, .45)),
+                url("https://picsum.photos/seed/bridal-hero/1600/1000") center / cover no-repeat;
+    color: var(--white);
+  }
+  #hero p.tag { letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; color: var(--blush); margin-bottom: 1rem; }
+  #hero h1 { font-size: 2.6rem; margin-bottom: 1rem; }
+  #hero p.sub { max-width: 520px; margin: 0 auto 2rem; }
+  .btn {
+    display: inline-block; background: var(--gold); color: var(--white); text-decoration: none;
+    padding: .85rem 2rem; border-radius: 40px; border: none; font-size: 1rem; letter-spacing: .08em;
+    cursor: pointer; font-family: inherit; font-weight: 700; transition: background .2s;
+  }
+  .btn:hover, .btn:focus { background: var(--gold-dark); }
+
+  /* About */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .about-grid img { border-radius: var(--radius); border: 4px solid var(--blush); }
+  .about-grid p { margin-bottom: 1rem; }
+
+  /* Packages */
+  #packages { background: var(--blush); }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center;
+    border-top: 4px solid var(--gold); box-shadow: 0 8px 24px rgba(183, 110, 121, .15);
+  }
+  .card.featured { border: 2px solid var(--gold); border-top-width: 4px; }
+  .card h3 { font-size: 1.7rem; color: var(--rose); }
+  .price { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; color: var(--gold-dark); margin: .5rem 0 1rem; }
+  .card ul { list-style: none; margin-bottom: 1.5rem; }
+  .card li { padding: .35rem 0; border-bottom: 1px dashed var(--blush-deep); }
+  .badge { display: inline-block; background: var(--rose); color: var(--white); font-size: .75rem; padding: .2rem .7rem; border-radius: 20px; margin-bottom: .5rem; letter-spacing: .1em; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+
+  /* Booking form */
+  #booking { background: var(--white); }
+  form { max-width: 700px; margin: 0 auto; display: grid; gap: 1.1rem; }
+  .field { display: flex; flex-direction: column; }
+  label { font-weight: 700; font-size: .9rem; margin-bottom: .3rem; }
+  label .req { color: var(--rose); }
+  input, select, textarea {
+    font: inherit; font-weight: 400; padding: .75rem .9rem; border: 1px solid var(--blush-deep);
+    border-radius: 8px; background: var(--cream); color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .invalid { border-color: var(--error); background: #fff3f3; }
+  .error-msg { color: var(--error); font-size: .85rem; min-height: 1.1em; margin-top: .2rem; }
+  .form-actions { text-align: center; }
+  #success {
+    display: none; max-width: 700px; margin: 1.5rem auto 0; padding: 1.25rem; text-align: center;
+    background: var(--blush); border: 1px solid var(--gold); border-radius: var(--radius); font-weight: 400;
+  }
+  #success.show { display: block; }
+
+  /* Contact */
+  #contact { background: var(--blush); text-align: center; }
+  .contact-list { list-style: none; display: grid; gap: 1rem; }
+  .contact-list strong { display: block; color: var(--gold-dark); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+  .contact-list a { color: var(--rose); }
+  footer { text-align: center; padding: 1.5rem; font-size: .85rem; background: var(--ink); color: var(--blush); }
+
+  /* Larger screens (mobile-first: these only add) */
+  @media (min-width: 768px) {
+    .menu-btn { display: none; }
+    .nav-links { display: flex; flex-direction: row; position: static; border: none; background: none; }
+    .nav-links a { padding: .5rem .9rem; }
+    #hero h1 { font-size: 4rem; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    form { grid-template-columns: 1fr 1fr; }
+    .field.full, .form-actions { grid-column: 1 / -1; }
+    .contact-list { grid-template-columns: repeat(3, 1fr); }
+    section { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a href="#hero" class="logo">Blush <span>&amp;</span> Gold</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="hero">
+    <div>
+      <p class="tag">Bridal Photography</p>
+      <h1>Your love story,<br>beautifully captured</h1>
+      <p class="sub">Timeless, romantic portraits for your wedding day and every moment leading up to it.</p>
+      <a href="#booking" class="btn">Book Your Session</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Us</h2>
+      <div class="divider"></div>
+      <div class="about-grid">
+        <img src="https://picsum.photos/seed/bridal-about/800/600" alt="Placeholder photo of the photographer at work" width="800" height="600" loading="lazy">
+        <div>
+          <p>We are a small team of bridal photographers who believe every couple deserves photos that feel like them: soft, natural and full of emotion.</p>
+          <p>From quiet getting-ready moments to the first dance, we work gently in the background so you can enjoy your day. Every session includes a planning call, so we know your story before we arrive.</p>
+          <a href="#packages" class="btn">View Packages</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages">
+    <div class="container">
+      <h2>Packages</h2>
+      <div class="divider"></div>
+      <p class="lead">Choose the package that fits your day. All prices are placeholders.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Petal</h3>
+          <p class="price">$1,200</p>
+          <ul>
+            <li>3 hours of coverage</li>
+            <li>1 photographer</li>
+            <li>150 edited photos</li>
+            <li>Online gallery</li>
+          </ul>
+          <a href="#booking" class="btn" data-package="Petal">Choose Petal</a>
+        </article>
+        <article class="card featured">
+          <span class="badge">MOST POPULAR</span>
+          <h3>Blossom</h3>
+          <p class="price">$2,400</p>
+          <ul>
+            <li>6 hours of coverage</li>
+            <li>2 photographers</li>
+            <li>400 edited photos</li>
+            <li>Pre-wedding shoot</li>
+          </ul>
+          <a href="#booking" class="btn" data-package="Blossom">Choose Blossom</a>
+        </article>
+        <article class="card">
+          <h3>Everlasting</h3>
+          <p class="price">$3,800</p>
+          <ul>
+            <li>Full-day coverage</li>
+            <li>2 photographers</li>
+            <li>700+ edited photos</li>
+            <li>Luxury photo album</li>
+          </ul>
+          <a href="#booking" class="btn" data-package="Everlasting">Choose Everlasting</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <div class="divider"></div>
+      <div class="gallery">
+        <img src="https://picsum.photos/seed/bridal-1/600/600" alt="Placeholder gallery photo 1" width="600" height="600" loading="lazy">
+        <img src="https://picsum.photos/seed/bridal-2/600/600" alt="Placeholder gallery photo 2" width="600" height="600" loading="lazy">
+        <img src="https://picsum.photos/seed/bridal-3/600/600" alt="Placeholder gallery photo 3" width="600" height="600" loading="lazy">
+        <img src="https://picsum.photos/seed/bridal-4/600/600" alt="Placeholder gallery photo 4" width="600" height="600" loading="lazy">
+        <img src="https://picsum.photos/seed/bridal-5/600/600" alt="Placeholder gallery photo 5" width="600" height="600" loading="lazy">
+        <img src="https://picsum.photos/seed/bridal-6/600/600" alt="Placeholder gallery photo 6" width="600" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking">
+    <div class="container">
+      <h2>Booking Enquiry</h2>
+      <div class="divider"></div>
+      <p class="lead">Tell us about your day and we will reply within 2 working days. All fields are required.</p>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. +65 9123 4567">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="date">Preferred Date <span class="req">*</span></label>
+          <input id="date" name="date" type="date">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="time">Preferred Time <span class="req">*</span></label>
+          <input id="time" name="time" type="time">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="package">Package <span class="req">*</span></label>
+          <select id="package" name="package">
+            <option value="">Select a package</option>
+            <option value="Petal">Petal</option>
+            <option value="Blossom">Blossom</option>
+            <option value="Everlasting">Everlasting</option>
+          </select>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="location">Location <span class="req">*</span></label>
+          <input id="location" name="location" type="text" placeholder="Venue or area">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="people">Number of People <span class="req">*</span></label>
+          <input id="people" name="people" type="number" min="1" max="500" inputmode="numeric">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="field full">
+          <label for="message">Message <span class="req">*</span></label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us about your plans"></textarea>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Send Enquiry</button>
+        </div>
+      </form>
+      <div id="success" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="divider"></div>
+      <ul class="contact-list">
+        <li><strong>Email</strong><a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li><strong>Phone</strong><a href="tel:+6500000000">+65 0000 0000</a></li>
+        <li><strong>Studio</strong>Placeholder address, Singapore</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; <span id="year"></span> Blush &amp; Gold Bridal Photography. Placeholder business details.</p>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.querySelector(".menu-btn");
+  const navLinks = document.getElementById("nav-links");
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // "Choose package" buttons pre-select the package in the form
+  document.querySelectorAll("[data-package]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("package").value = btn.dataset.package;
+    });
+  });
+
+  // Do not allow dates in the past
+  const dateInput = document.getElementById("date");
+  const today = new Date();
+  const todayStr = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  dateInput.min = todayStr;
+
+  // Validation rules
+  const rules = {
+    fullName: v => v.length >= 2 || "Please enter your full name.",
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Please enter a valid email address.",
+    phone: v => /^\+?[0-9\s-]{8,15}$/.test(v) || "Please enter a valid phone number (8 to 15 digits).",
+    date: v => (v !== "" && v >= todayStr) || "Please choose a date from today onwards.",
+    time: v => v !== "" || "Please choose a preferred time.",
+    package: v => v !== "" || "Please choose a package.",
+    location: v => v.length >= 2 || "Please enter a location.",
+    people: v => (/^\d+$/.test(v) && +v >= 1 && +v <= 500) || "Please enter a number from 1 to 500.",
+    message: v => v.length >= 10 || "Please write a short message (at least 10 characters)."
+  };
+
+  const form = document.getElementById("booking-form");
+  const success = document.getElementById("success");
+
+  function check(field) {
+    const result = rules[field.name](field.value.trim());
+    const msg = field.parentElement.querySelector(".error-msg");
+    if (result === true) {
+      field.classList.remove("invalid");
+      field.removeAttribute("aria-invalid");
+      msg.textContent = "";
+      return true;
+    }
+    field.classList.add("invalid");
+    field.setAttribute("aria-invalid", "true");
+    msg.textContent = result;
+    return false;
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    success.classList.remove("show");
+    let firstBad = null;
+    Object.keys(rules).forEach(name => {
+      const field = form.elements[name];
+      if (!check(field) && !firstBad) firstBad = field;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    const name = form.elements.fullName.value.trim().split(" ")[0];
+    success.textContent = "Thank you, " + name + "! Your enquiry has been received. We will contact you within 2 working days.";
+    success.classList.add("show");
+    form.reset();
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // Clear an error as soon as the user fixes the field
+  form.querySelectorAll("input, select, textarea").forEach(f => {
+    f.addEventListener("input", () => { if (f.classList.contains("invalid")) check(f); });
+  });
+</script>
+</body>
+</html>
