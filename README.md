@@ -1,65 +1,58 @@
 # Blush & Gold Bridal Photography
 
-A one-page website for a pretend bridal photography studio. It is a pilot for a training activity. Every business detail, price and photo on the site is a placeholder.
+A one-page bridal photography website with packages, a gallery and a booking enquiry form.
 
-**Live site:** https://travissiow-beep.github.io/Bride-booking-test/ (once GitHub Pages is turned on, see [Deployment](#deployment)).
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 
-## What is on the page
+## About this project
 
-| Section | What it does |
-|---|---|
-| Hero | Headline and a "Book Your Session" button |
-| About | Short introduction to the studio |
-| Packages | Three packages: Petal ($1,200), Blossom ($2,400) and Everlasting ($3,800). "Choose" fills in the package on the booking form. |
-| Gallery | Six placeholder photos |
-| Booking Enquiry | Form with checks on every field |
-| Contact | Placeholder email, phone and address |
+This is a pilot site for a training activity, built as a single `index.html` file with plain HTML, CSS and JavaScript, and no build step. It has About, Packages, Gallery, Booking Enquiry and Contact sections, a mobile menu, and a booking form that checks every field in the browser. The form does not send data anywhere: when all fields pass, it shows a thank-you message and clears itself. All business details, prices and photos are placeholders, and a GitHub Actions workflow publishes the site to GitHub Pages on every push to `main`.
 
-The layout is built for phones first and changes to wider columns at 768px and above. On small screens, the menu folds into a "Menu" button.
-
-## Booking form
-
-All fields are required. The form checks each field when the user presses "Send Enquiry":
-
-| Field | Rule |
-|---|---|
-| Full Name | At least 2 characters |
-| Email | Must look like an email address |
-| Phone | 8 to 15 digits; `+`, spaces and `-` are allowed |
-| Preferred Date | Today or later |
-| Preferred Time | Must be chosen |
-| Package | Petal, Blossom or Everlasting |
-| Location | At least 2 characters |
-| Number of People | Whole number from 1 to 500 |
-| Message | At least 10 characters |
-
-Errors show under each field and clear as soon as the user fixes them. The cursor moves to the first field with a problem.
-
-> **Important:** The form does not send data anywhere. When every field passes, it shows a thank-you message and clears the form. To receive real enquiries, connect it to a form service or a backend first.
-
-## Project files
+## File structure
 
 ```
-index.html                    The whole site: HTML, CSS and JavaScript in one file
-.github/workflows/deploy.yml  Publishes the site to GitHub Pages
-.claude/                      Empty folders for Claude Code agents, commands, hooks and skills
-.gitignore                    Keeps .env, .mcp.json, node_modules/ and .DS_Store out of Git
+.
+├── index.html                    # The whole site: HTML, CSS and JavaScript
+├── .github/
+│   └── workflows/
+│       └── deploy.yml            # Deploys the repo root to GitHub Pages
+├── .claude/                      # Empty folders for Claude Code agents, commands, hooks and skills
+├── .gitignore                    # Ignores .env, .mcp.json, node_modules/ and .DS_Store
+└── README.md                     # This file
 ```
 
-There is no build step and nothing to install.
+## How to run it
 
-## Run it on your computer
+Clone the repository:
 
-Open `index.html` in a web browser. You need an internet connection for the Google Fonts and the placeholder photos from picsum.photos.
+```bash
+git clone https://github.com/travissiow-beep/Bride-booking-test.git
+```
 
-## Deployment
+```bash
+cd Bride-booking-test
+```
 
-Every push to `main` runs the **Deploy to GitHub Pages** workflow, which publishes the repository root. You can also start it by hand from the **Actions** tab.
+Open `index.html` in your browser. On macOS:
 
-One-time setup: in the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+```bash
+open index.html
+```
 
-## Before using this for a real business
+On Linux:
 
-- Replace the placeholder photos, prices, email, phone and address.
-- Connect the booking form so enquiries actually reach you.
-- If you collect personal data from people in Singapore, check your duties under the PDPA (for example, a privacy notice and consent wording on the form).
+```bash
+xdg-open index.html
+```
+
+On Windows:
+
+```bash
+start index.html
+```
+
+An internet connection is needed for the Google Fonts and the placeholder photos from picsum.photos.
