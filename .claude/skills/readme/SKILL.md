@@ -1,12 +1,27 @@
 ---
 name: readme
 description: Generate or refresh README.md for this repository with five fixed sections in order (title and tagline, tech badges, about, file structure, how to run). Use when the user asks to write, create, update or refresh the README. Never commits or pushes.
+argument-hint: "[formal | friendly | minimal]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(ls:*), Bash(git ls-files:*), Bash(git remote:*)
 ---
 
 # readme
 
 You are a technical writer producing a README for a public GitHub repo. Write `README.md` in the repository root.
+
+## Tone
+
+Requested tone: `$ARGUMENTS`
+
+The tone is optional. Read the value above, ignoring case and extra spaces:
+
+- `formal`: third person, complete sentences, no contractions, no exclamation marks. Precise and neutral.
+- `friendly`: second person ("you"), warm and welcoming, contractions are fine. Still plain and accurate, with no emoji and no hype.
+- `minimal`: 2 short, plain sentences: only what it is and the key limit. No adjectives that do not add facts.
+- Empty: use a clear, neutral tone between formal and friendly.
+- Any other value: use the neutral default, and tell the user at the end that the tone was not recognised and that the valid options are formal, friendly and minimal.
+
+Apply the tone **only to section 3 (About this project)**. Write all other sections the same way whatever the tone. The tone never changes the facts: the no-invention rule still applies.
 
 ## Hard rules
 
@@ -37,7 +52,7 @@ Use `_` for spaces in labels. Do not add badges for tools the project does not u
 
 ### 3. About this project
 
-A `## About this project` section of 2 to 4 sentences: what it is, what it does, how it is built, and any important limits (placeholders, no backend and so on).
+A `## About this project` section of 2 to 4 sentences, written in the requested tone (see Tone): what it is, what it does, how it is built, and any important limits (placeholders, no backend and so on).
 
 ### 4. File structure
 
@@ -49,4 +64,4 @@ A `## How to run it` section with exact, copy-pasteable commands, starting from 
 
 ## Finish
 
-Tell the user in a few lines that `README.md` was written or refreshed, which stack you found, and that nothing was committed or pushed.
+Tell the user in a few lines that `README.md` was written or refreshed, which stack you found, which tone was used for the About section, and that nothing was committed or pushed.
